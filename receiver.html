@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Récepteur Caméra</title>
+</head>
+<body>
+  <h2>📺 Récepteur (Voir la caméra d’un autre appareil)</h2>
+  <video id="remoteVideo" autoplay playsinline style="width: 100%; max-width: 400px;"></video>
+
+  <input id="peerIdInput" placeholder="Entrer l’ID reçu de l'autre appareil" style="width: 250px;" />
+  <button onclick="connect()">Se connecter</button>
+
+  <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+  <script>
+    const peer = new Peer();
+
+    function connect() {
+      const peerId = document.getElementById('peerIdInput').value;
+      const call = peer.call(peerId, null); // Demande connexion
+
+      call.on('stream', remoteStream => {
+        document.getElementById('remoteVideo').srcObject = remoteStream;
+      });
+
+      call.on('error', err => {
+        alert("Erreur de connexion : " + err);
+      });
+    }
+  </script>
+</body>
+</html>
